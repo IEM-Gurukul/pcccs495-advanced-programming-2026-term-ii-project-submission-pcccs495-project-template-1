@@ -1,1 +1,39 @@
+abstract class BankAccount {
+    protected int accNo;
+    protected String name;
+    protected double balance;
 
+    public BankAccount(int accNo, String name, double balance) {
+        this.accNo = accNo;
+        this.name = name;
+        this.balance = balance;
+    }
+
+    abstract void deposit(double amount);
+    abstract void withdraw(double amount);
+
+    void display() {
+       IO.println("Account No: " + accNo);
+    IO.println("Name: " + name);
+IO.println("Balance: " + balance);
+    }
+}
+class SavingsAccount extends BankAccount {
+    SavingsAccount(String name, int accNo, double balance) {
+        super(name, accNo, balance);
+    }
+
+    void calculateInterest() {
+        double interest = balance * 0.04;
+        IO.println("Savings Interest: " + interest);
+    }
+}
+class CurrentAccount extends BankAccount {
+    CurrentAccount(String name, int accNo, double balance) {
+        super(name, accNo, balance);
+    }
+
+    void calculateInterest() {
+       IO.println("No interest for Current Account");
+    }
+}
